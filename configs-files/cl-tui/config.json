@@ -1,7 +1,7 @@
 {
   "coarena": {
     "env": {
-      "ANTHROPIC_API_KEY": {
+      "ANTHROPIC_AUTH_TOKEN": {
         "default": "$COARENA_API_KEY01",
         "values": [
           { "key": "$COARENA_API_KEY01", "desc": "COARENA: smp.ayoub"},
@@ -16,27 +16,23 @@
           { "key": "$COARENA_API_KEY10", "desc": "COARENA: smp.ayoub4"}
         ]
       },
+      "ANTHROPIC_DEFAULT_OPUS_MODEL": {
+        "default": "deepseek-v4-1-flash-1017",
+        "values": [
+          { "key": "deepseek-v4-1-flash-1017", "max_context_tokens": 128000 },
+          { "key": "gemini-3-8-flash", "max_context_tokens": 128000 },
+          { "key": "gpt-6-luna", "max_context_tokens": 128000 }
+        ]
+      },
       "ANTHROPIC_BASE_URL": { "default": "https://coarena.ai/api" },
-      "ANTHROPIC_TOKEN_NAME": { "default": { "ref": "ANTHROPIC_API_KEY", "field": "desc" } },
+      "ANTHROPIC_TOKEN_NAME": { "default": { "ref": "ANTHROPIC_AUTH_TOKEN", "field": "desc" } },
+      "CLAUDE_CODE_MAX_CONTEXT_TOKENS": { "default": { "ref": "ANTHROPIC_DEFAULT_OPUS_MODEL", "field": "max_context_tokens" } },
       "CLAUDE_CONFIG_DIR": { "default": "$CLAUDE_CONFIG_DIR" },
       "NVIM_APPNAME": { "default": "nvim-ayoub" }
     },
     "command": "claude",
     "extra_flag": {
-      "--resume": { "default": true },
-      "--model": { "default": "kimi-k3-1-pro", "values": [
-        "deepseek-v4-1-flash-1017",
-        "gemini-3-8-flash",
-        "gemini-4-argon",
-        "gemini-4-carbon",
-        "gpt-6-1-sol",
-        "gpt-6-1-terra",
-        "gpt-6-astra",
-        "gpt-6-luna",
-        "grok-4-7",
-        "kimi-k3-1-pro"
-      ]
-      },
+      "-c": { "default": true },
       "--effort": { "default": "high", "values": ["low", "high", "max"] },
       "--dangerously-skip-permissions": { "default": true },
       "--permission-mode": { "default": "acceptEdits", "values": ["acceptEdits", "auto", "bypassPermissions", "manual", "dontAsk", "plan"] }
@@ -44,9 +40,9 @@
   },
   "aero": {
     "env": {
-      "ANTHROPIC_API_KEY": { "default": "$AEROLINK_API_KEY", "values": [{ "key": "$AEROLINK_API_KEY", "desc": "AREOLINK: smp.ayoub" }]},
+      "ANTHROPIC_AUTH_TOKEN": { "default": "$AEROLINK_API_KEY", "values": [{ "key": "$AEROLINK_API_KEY", "desc": "AREOLINK: smp.ayoub" }]},
       "ANTHROPIC_BASE_URL": { "default": "https://capi.aerolink.lat" },
-      "ANTHROPIC_TOKEN_NAME": { "default": { "ref": "ANTHROPIC_API_KEY", "field": "desc" } },
+      "ANTHROPIC_TOKEN_NAME": { "default": { "ref": "ANTHROPIC_AUTH_TOKEN", "field": "desc" } },
       "CLAUDE_CONFIG_DIR": { "default": "$CLAUDE_CONFIG_DIR" },
       "NVIM_APPNAME": { "default": "nvim-ayoub" }
     },
@@ -68,21 +64,22 @@
   },
   "openrouter": {
     "env": {
-      "ANTHROPIC_API_KEY": { "default": "$OPENROUTER_API_KEY" },
-      "ANTHROPIC_BASE_URL": { "default": "https://openrouter.ai/api/v1" },
+      "ANTHROPIC_AUTH_TOKEN": { "default": "$OPENROUTER_API_KEY" },
+      "ANTHROPIC_BASE_URL": { "default": "https://openrouter.ai/api" },
       "ANTHROPIC_TOKEN_NAME": { "default": "OPENROUTER" },
+      "ANTHROPIC_DEFAULT_OPUS_MODEL": {
+        "default": "nvidia/nemotron-3.5-super-vl:free",
+        "values": [
+          { "key": "nvidia/nemotron-3.5-super-vl:free", "max_context_tokens": 200000 }
+        ]
+      },
       "CLAUDE_CONFIG_DIR": { "default": "$CLAUDE_CONFIG_DIR" },
       "CLAUDE_CODE_MAX_CONTEXT_TOKENS": { "default": 1000000 },
       "NVIM_APPNAME": { "default": "nvim-ayoub" }
     },
     "command": "claude",
     "extra_flag": {
-      "--model": { "default": "openrouter-nemotron-3.5-super-vl",
-        "values": [
-          "openrouter-nemotron-3.5-super-vl"
-        ]
-      },
-      "--resume": { "default": true },
+      "-c": { "default": true },
       "--effort": { "default": "high", "values": ["low", "high", "max"] },
       "--dangerously-skip-permissions": { "default": true },
       "--permission-mode": { "default": "acceptEdits", "values": [
