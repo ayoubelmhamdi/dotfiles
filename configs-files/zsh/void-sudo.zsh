@@ -16,7 +16,8 @@ alias update-grub="$SUDO update-grub"
 alias reboot="$SUDO reboot"
 
 # mv, rm, cp
-alias rm="$SUDO rm -ivr"
+alias rm="$SUDO tool-rm"
+# alias rm="$SUDO rm -ivr --one-file-system"
 # alias rm="rm -Ivr"
 alias trash-list="trash-list --trash-dir=/root/.Trash-0"
 alias trash-restore="trash-restore --trash-dir=/root/.Trash-0"
