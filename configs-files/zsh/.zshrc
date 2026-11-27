@@ -13,6 +13,10 @@ if command -v starship >/dev/null 2>&1; then
     eval "$(starship init zsh &)"
 fi
 
+if [ -f /usr/share/zsh/plugins/xbps-command-not-found/xbps-command-not-found.zsh ];then
+    source /usr/share/zsh/plugins/xbps-command-not-found/xbps-command-not-found.zsh
+fi
+
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh &)"
 fi
