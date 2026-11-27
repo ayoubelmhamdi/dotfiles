@@ -51,7 +51,16 @@ function mkrand(){
     # we decide to use the date: MMDD if already taken we use rand
     dir="/rand/${fruit}-${RANDOM}/"
     if [[ ! -d "$dir" ]];then
-      command mkdir -p "$dir"
+        command mkdir -p "$dir"
+        [ -f "$dir/.envrc" ] || {
+            echo 'mkdir -p /local-conf/$(basename `pwd`)'
+            echo 'export CLAUDE_CONFIG_DIR=/local-conf/$(basename `pwd`)'
+            echo ''
+            echo '# set -a'
+            echo '# source <(age -d -i ~/.secrets/key.txt ~/.secrets/api.age)'
+            echo '# set +a'
+
+        } > "$dir/.envrc"
     fi
     builtin cd "$dir"
 }
