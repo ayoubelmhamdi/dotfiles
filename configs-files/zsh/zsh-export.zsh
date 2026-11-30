@@ -1,3 +1,4 @@
+# sourced with ~/.zsh_profile
 export XDG_CONFIG_HOME=$HOME/.config
 
 # export PYENV_ROOT="$HOME/.pyenv"
@@ -21,7 +22,7 @@ export _JAVA_AWT_WM_NONREPARENTING=1 wmname LG3D
 ### export PAGER=bat
 export DOCKER_BUILDKIT=1
 export COMPOSE_DOCKER_CLI_BUILD=1
-export MANPAGER='nvim +Man!'
+export MANPAGER="env NVIM_APPNAME=nvim-ayoub NVIM_NOTTYFAST=1 nvim +Man!"
 export MANWIDTH=999
 
 export HOWDOI_COLORIZE="1"
