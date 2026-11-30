@@ -39,9 +39,9 @@
         { "key": "auto", "desc": "automatically choose permissions / approve safe actions" },
         { "key": "acceptEdits", "desc": "automatically accept file edits" },
         { "key": "manual", "desc": "prompt for approval before each action" },
-        { "key": "plan", "desc": "plan only; do not execute changes" }
+        { "key": "plan", "desc": "plan only; do not execute changes" },
         { "key": "dontAsk", "desc": "do not prompt; deny actions that require permission" },
-        { "key": "bypassPermissions", "desc": "skip all permission checks and prompts" },
+        { "key": "bypassPermissions", "desc": "skip all permission checks and prompts" }
       ]}
     }
   },
@@ -63,9 +63,9 @@
         { "key": "auto", "desc": "automatically choose permissions / approve safe actions" },
         { "key": "acceptEdits", "desc": "automatically accept file edits" },
         { "key": "manual", "desc": "prompt for approval before each action" },
-        { "key": "plan", "desc": "plan only; do not execute changes" }
+        { "key": "plan", "desc": "plan only; do not execute changes" },
         { "key": "dontAsk", "desc": "do not prompt; deny actions that require permission" },
-        { "key": "bypassPermissions", "desc": "skip all permission checks and prompts" },
+        { "key": "bypassPermissions", "desc": "skip all permission checks and prompts" }
       ]}
     }
   },
@@ -93,9 +93,9 @@
         { "key": "auto", "desc": "automatically choose permissions / approve safe actions" },
         { "key": "acceptEdits", "desc": "automatically accept file edits" },
         { "key": "manual", "desc": "prompt for approval before each action" },
-        { "key": "plan", "desc": "plan only; do not execute changes" }
+        { "key": "plan", "desc": "plan only; do not execute changes" },
         { "key": "dontAsk", "desc": "do not prompt; deny actions that require permission" },
-        { "key": "bypassPermissions", "desc": "skip all permission checks and prompts" },
+        { "key": "bypassPermissions", "desc": "skip all permission checks and prompts" }
       ]}
     }
   }
