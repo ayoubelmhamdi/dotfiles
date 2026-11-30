@@ -285,3 +285,5 @@ function setdate(){
     echo sudo date -s "$date"
     sudo date -s "$date"
 }
+
+source ~/.config/zprofile/zsh-export.zsh
